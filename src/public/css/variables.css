@@ -1,0 +1,36 @@
+/* ==========================================================================
+   variables.css — Design Tokens
+   All CSS custom properties live here. Change a value once, see it everywhere.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* ---- Background surfaces ---- */
+  --bg-primary:    #0b0f19;
+  --bg-secondary:  #131b2e;
+  --bg-card:       rgba(30, 41, 59, 0.4);
+
+  /* ---- Borders ---- */
+  --border-color:  rgba(255, 255, 255, 0.06);
+  --border-hover:  rgba(99, 102, 241, 0.35);
+
+  /* ---- Typography ---- */
+  --text-primary:   #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted:     #64748b;
+
+  /* ---- Accent palette ---- */
+  --accent-primary:       #6366f1;   /* Indigo  */
+  --accent-primary-hover: #4f46e5;
+  --accent-secondary:     #a855f7;   /* Purple  */
+  --accent-success:       #10b981;   /* Emerald */
+
+  /* ---- Elevation & glow ---- */
+  --glow-shadow:  0 0 20px rgba(99, 102, 241, 0.15);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+  /* ---- Font stack ---- */
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color-scheme: dark;
+}

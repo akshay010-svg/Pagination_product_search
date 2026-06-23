@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroBrowse — High-Performance Product Browser</title>
+  <meta name="description" content="Browse millions of products with ultra-fast cursor-based pagination and real-time data stability.">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+  <!-- Decorative background glows -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <div class="logo-icon">⚡</div>
+        AeroBrowse
+      </div>
+      
+      <div class="stats-container">
+        <div class="stat-pill" title="Total products currently in the database">
+          <span>📦 Total Products:</span>
+          <span id="total-products-count" class="stat-val">—</span>
+        </div>
+        <div class="stat-pill" title="Current Category Filter">
+          <span>🏷️ Filter:</span>
+          <span id="current-filter-badge" class="stat-val">All Categories</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Update Banner Notice (Initially Hidden) -->
+  <div id="alert-banner" class="alert-banner" style="display: none;">
+    <div class="alert-message">
+      <span>🔔</span>
+      <span id="alert-message-text">50 new products were added in the background! Pagination remains stable.</span>
+    </div>
+    <button id="alert-reload-btn" class="alert-btn">Reset to Page 1 to view them</button>
+  </div>
+
+  <!-- Main Content Layout -->
+  <div class="main-wrapper">
+    <!-- Sidebar: Actions & Filters -->
+    <aside class="sidebar">
+      <!-- Simulation Controls -->
+      <div class="control-panel">
+        <h2 class="panel-title">Demo Controls</h2>
+        <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.4;">
+          Test pagination stability under active database changes. Click below to bulk-insert new products instantly.
+        </p>
+        <button id="add-mock-btn" class="simulation-btn">
+          <span>➕</span> Add 50 Products
+        </button>
+        <div id="simulation-status" style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; text-align: center;"></div>
+      </div>
+
+      <!-- Categories Filter -->
+      <div class="control-panel">
+        <h2 class="panel-title">Categories</h2>
+        <ul id="categories-list" class="categories-list">
+          <li>
+            <button class="category-item active" data-category="">
+              <span>All Products</span>
+              <span class="category-count">—</span>
+            </button>
+          </li>
+          <!-- Loaded dynamically -->
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Products Display Area -->
+    <main class="products-section">
+      <div class="section-header">
+        <h1 id="products-heading" class="section-title">All Products</h1>
+        <div id="page-indicator" class="page-indicator">Showing Page 1</div>
+      </div>
+
+      <!-- Product Card Grid -->
+      <div id="products-grid" class="products-grid">
+        <!-- Loaded dynamically -->
+      </div>
+
+      <!-- Pagination Buttons -->
+      <div class="pagination-container">
+        <button id="prev-btn" class="nav-btn" disabled>
+          <span>←</span> Previous
+        </button>
+        <div id="page-number-display" class="page-num">Page 1</div>
+        <button id="next-btn" class="nav-btn" disabled>
+          Next <span>→</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer with tech stack info -->
+  <footer style="text-align: center; padding: 2rem; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.85rem; margin-top: 2rem;">
+    Built with Node.js, PostgreSQL (Neon), and Vanilla JS • Cursor Pagination Demonstration
+  </footer>
+
+  <!-- Scripts in dependency order -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

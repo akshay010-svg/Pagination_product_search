@@ -1,0 +1,11 @@
+/* ==========================================================================
+   index.css — Master Stylesheet
+   Imports all partials in cascade order. This is the only file linked
+   from index.html.
+   ========================================================================== */
+
+@import 'variables.css';   /* Design tokens first                */
+@import 'base.css';        /* Reset, body, scrollbar             */
+@import 'layout.css';      /* Header, grid, sidebar, footer      */
+@import 'components.css';  /* Cards, pills, buttons, pagination  */
+@import 'animations.css';  /* @keyframes                         */
